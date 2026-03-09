@@ -1,6 +1,9 @@
 # Agent Commerce Backend - Final Requirements
 # dlib and face-recognition are installed separately in Dockerfile
 
+# Required for face_recognition_models
+setuptools
+
 # Web framework
 fastapi==0.109.0
 uvicorn[standard]==0.27.0

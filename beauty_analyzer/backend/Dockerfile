@@ -11,6 +11,7 @@ FROM python:3.9-slim-bullseye
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     cmake \
+    git \
     libopenblas-dev \
     liblapack-dev \
     libx11-dev \
@@ -28,18 +29,31 @@ WORKDIR /app
 # Verify cmake version
 RUN cmake --version
 
-# Upgrade pip
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel
+# Upgrade pip and install setuptools with pkg_resources support
+RUN pip install --no-cache-dir --upgrade pip wheel
+RUN pip install --no-cache-dir 'setuptools<71'
 
 # Install dlib (uses system cmake)
 RUN pip install --no-cache-dir dlib==19.24.0
 
+# Install face-recognition-models first (required by face-recognition)
+RUN pip install --no-cache-dir git+https://github.com/ageitgey/face_recognition_models
+
 # Install face-recognition
 RUN pip install --no-cache-dir face-recognition==1.3.0
+
+# Verify face_recognition imports correctly
+RUN python -c "import face_recognition; print('face_recognition OK')"
 
 # Install remaining dependencies
 COPY requirements-final.txt .
 RUN pip install --no-cache-dir -r requirements-final.txt
+
+# Ensure setuptools<71 is available for face_recognition_models at runtime (pkg_resources)
+RUN pip install --no-cache-dir 'setuptools<71'
+
+# Final verification that face_recognition works
+RUN python -c "import face_recognition; print('✅ face_recognition final check OK')"
 
 # Copy application code
 COPY app/ ./app/

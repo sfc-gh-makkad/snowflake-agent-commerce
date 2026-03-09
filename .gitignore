@@ -7,7 +7,14 @@
 /*
 !.gitignore
 !README.md
+!AGENT_COMMERCE_RUN_INSTRUCTIONS.md
 !beauty_analyzer/
+
+# ========================================
+# Node
+# ========================================
+**/node_modules/
+**/dist/
 
 # ========================================
 # Python
@@ -30,6 +37,11 @@ __pycache__/
 *.swp
 *.swo
 .DS_Store
+
+# ========================================
+# Build artifacts
+# ========================================
+beauty_analyzer/backend/static/
 
 # ========================================
 # Docker build artifacts
